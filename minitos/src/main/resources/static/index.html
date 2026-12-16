@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mini-TOS</title>
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<!-- IBM Carbon icons (Apache 2.0) -->
+<svg class="simbolos" aria-hidden="true" focusable="false">
+  <symbol id="i-bien" viewBox="0 0 32 32"><path d="M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2ZM14,21.5908l-5-5L10.5906,15,14,18.4092,21.41,11l1.5957,1.5859Z"/><path fill="none" d="M14 21.591 9 16.591 10.591 15 14 18.409 21.41 11 23.005 12.585 14 21.591z" data-icon-path="inner-path"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 32 32"><path fill="none" d="M16,26a1.5,1.5,0,1,1,1.5-1.5A1.5,1.5,0,0,1,16,26Zm-1.125-5h2.25V12h-2.25Z" data-icon-path="inner-path"/><path d="M16.002,6.1714h-.004L4.6487,27.9966,4.6506,28H27.3494l.0019-.0034ZM14.875,12h2.25v9h-2.25ZM16,26a1.5,1.5,0,1,1,1.5-1.5A1.5,1.5,0,0,1,16,26Z"/><path d="M29,30H3a1,1,0,0,1-.8872-1.4614l13-25a1,1,0,0,1,1.7744,0l13,25A1,1,0,0,1,29,30ZM4.6507,28H27.3493l.002-.0033L16.002,6.1714h-.004L4.6487,27.9967Z"/></symbol>
+  <symbol id="i-mal" viewBox="0 0 32 32"><path d="M16,2C8.3,2,2,8.3,2,16s6.3,14,14,14s14-6.3,14-14S23.7,2,16,2z M21.4,23L16,17.6L10.6,23L9,21.4l5.4-5.4L9,10.6L10.6,9	l5.4,5.4L21.4,9l1.6,1.6L17.6,16l5.4,5.4L21.4,23z"/><path fill="none" d="M21.4,23L16,17.6L10.6,23L9,21.4l5.4-5.4L9,10.6L10.6,9l5.4,5.4L21.4,9l1.6,1.6L17.6,16	l5.4,5.4L21.4,23z" data-icon-path="inner-path" opacity="0"/></symbol>
+  <symbol id="i-pendiente" viewBox="0 0 32 32"><circle cx="9" cy="16" r="2"/><circle cx="23" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><path d="M16,30A14,14,0,1,1,30,16,14.0158,14.0158,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12.0137,12.0137,0,0,0,16,4Z"/></symbol>
+  <symbol id="i-curso" viewBox="0 0 32 32"><path d="M16,2A14,14,0,1,0,30,16,14.0158,14.0158,0,0,0,16,2Zm0,26A12,12,0,0,1,16,4V16l8.4812,8.4814A11.9625,11.9625,0,0,1,16,28Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 32 32"><path d="M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z"/><path d="M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z"/><path d="M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z"/></symbol>
+  <symbol id="i-iniciar" viewBox="0 0 32 32"><path d="M7,28a1,1,0,0,1-1-1V5a1,1,0,0,1,1.4819-.8763l20,11a1,1,0,0,1,0,1.7525l-20,11A1.0005,1.0005,0,0,1,7,28Z"/></symbol>
+  <symbol id="i-parar" viewBox="0 0 32 32"><path d="M24,6H8A2,2,0,0,0,6,8V24a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/></symbol>
+  <symbol id="i-vaciar" viewBox="0 0 32 32"><path d="M12 12H14V24H12z"/><path d="M18 12H20V24H18z"/><path d="M4,6V8H6V28a2,2,0,0,0,2,2H24a2,2,0,0,0,2-2V8h2V6ZM8,28V8H24V28Z"/><path d="M12 2H20V4H12z"/></symbol>
+  <symbol id="i-verificar" viewBox="0 0 32 32"><path d="M12,10H6.78A11,11,0,0,1,27,16h2A13,13,0,0,0,6,7.68V4H4v8h8Z"/><path d="M20,22h5.22A11,11,0,0,1,5,16H3a13,13,0,0,0,23,8.32V28h2V20H20Z"/></symbol>
+  <symbol id="i-muelle" viewBox="0 0 32 32"><path d="M27,17A11.0109,11.0109,0,0,1,17,27.9492V14h6V12H17V9.8579a4,4,0,1,0-2,0V12H9v2h6V27.9492A11.0109,11.0109,0,0,1,5,17H3a13,13,0,0,0,26,0ZM14,6a2,2,0,1,1,2,2A2.0023,2.0023,0,0,1,14,6Z"/></symbol>
+  <symbol id="i-plano" viewBox="0 0 32 32"><path d="M16,24a.9967.9967,0,0,1-.4741-.12l-13-7L3.4741,15.12,16,21.8643,28.5259,15.12l.9482,1.7607-13,7A.9967.9967,0,0,1,16,24Z"/><path d="M16,30a.9967.9967,0,0,1-.4741-.12l-13-7L3.4741,21.12,16,27.8643,28.5259,21.12l.9482,1.7607-13,7A.9967.9967,0,0,1,16,30Z"/><path d="M16,18a.9967.9967,0,0,1-.4741-.12l-13-7a1,1,0,0,1,0-1.7607l13-7a.9982.9982,0,0,1,.9482,0l13,7a1,1,0,0,1,0,1.7607l-13,7A.9967.9967,0,0,1,16,18ZM5.1094,10,16,15.8643,26.8906,10,16,4.1358Z"/></symbol>
+  <symbol id="i-ordenes" viewBox="0 0 32 32"><path d="M14 20.18 10.41 16.59 9 18 14 23 23 14 21.59 12.58 14 20.18z"/><path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z"/></symbol>
+  <symbol id="i-edi" viewBox="0 0 32 32"><path d="M28 19 14.83 19 17.41 16.41 16 15 11 20 16 25 17.41 23.59 14.83 21 28 21 28 19z"/><path d="M24,14V10a1,1,0,0,0-.29-.71l-7-7A1,1,0,0,0,16,2H6A2,2,0,0,0,4,4V28a2,2,0,0,0,2,2H22a2,2,0,0,0,2-2V26H22v2H6V4h8v6a2,2,0,0,0,2,2h6v2Zm-8-4V4.41L21.59,10Z"/></symbol>
+  <symbol id="i-pruebas" viewBox="0 0 32 32"><path d="M12,29a1,1,0,0,1-.92-.62L6.33,17H2V15H7a1,1,0,0,1,.92.62L12,25.28,20.06,3.65A1,1,0,0,1,21,3a1,1,0,0,1,.93.68L25.72,15H30v2H25a1,1,0,0,1-.95-.68L21,7,12.94,28.35A1,1,0,0,1,12,29Z"/></symbol>
+</svg>
+
+<header class="cabecera">
+  <a class="marca" href="#/muelle" aria-label="mini-TOS, ir a la vista del muelle">
+    <img src="uoc.png" width="153" height="36" alt="Universitat Oberta de Catalunya">
+    <span class="logotipo" aria-hidden="true">mini<svg width="32" height="24" viewBox="0 0 32 24" focusable="false"><rect x="5" width="27" height="11.5" fill="#73edff"/><path d="M10.4 3v5.5M15.8 3v5.5M21.2 3v5.5M26.6 3v5.5" stroke="#35b9d8" stroke-width="1.6"/><rect y="12.5" width="28" height="11.5" fill="#000078"/><path d="M4.7 15.5v5.5M9.3 15.5v5.5M14 15.5v5.5M18.7 15.5v5.5M23.3 15.5v5.5" stroke="#9d9df2" stroke-width="1.6"/></svg><b>TOS</b></span>
+  </a>
+  <p class="terminal"><b>Terminal TFG</b> Muelle Sur</p>
+  <span class="reloj" id="reloj"></span>
+</header>
+
+<nav class="menu" aria-label="Vistas">
+ <div class="menu-fijo">
+  <p class="menu-grupo">Operación</p>
+  <a href="#/muelle" data-vista="muelle"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-muelle"/></svg>Muelle</a>
+  <a href="#/plano" data-vista="plano"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-plano"/></svg>Plano de carga</a>
+  <a href="#/ordenes" data-vista="ordenes"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-ordenes"/></svg>Órdenes de trabajo</a>
+  <a href="#/edi" data-vista="edi"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-edi"/></svg>Mensajes EDI</a>
+  <p class="menu-grupo">Alta disponibilidad</p>
+  <a href="#/pruebas" data-vista="pruebas"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-pruebas"/></svg>Pruebas</a>
+ </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+  <noscript><p class="aviso aviso-error">La interfaz necesita JavaScript.</p></noscript>
+</main>
+
+<div class="globo" id="globo" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

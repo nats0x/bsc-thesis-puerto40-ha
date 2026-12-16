@@ -1,0 +1,33 @@
+! CORE-DC1 (en CORE-DC2, con las direcciones .3 y las prioridades de HSRP del apartado 10.3.3)
+vrf definition GESTION
+ address-family ipv4
+vrf definition APLICACION
+ address-family ipv4
+vrf definition BASEDATOS
+ address-family ipv4
+vrf definition OT
+ address-family ipv4
+!
+interface Vlan20
+ vrf forwarding APLICACION
+ ip address 10.40.20.2 255.255.255.0
+ no ip redirects
+ standby version 2
+ standby 20 ip 10.40.20.1
+ standby 20 timers msec 250 msec 750
+ standby 20 priority 110
+ standby 20 preempt delay minimum 60
+! Igual en Vlan10 (GESTION), Vlan21 (BASEDATOS) y Vlan30 (OT), con sus direcciones y prioridades
+!
+no ip route 0.0.0.0 0.0.0.0 10.40.10.254
+ip route vrf GESTION 0.0.0.0 0.0.0.0 10.40.10.253
+ip route vrf APLICACION 0.0.0.0 0.0.0.0 10.40.20.253
+ip route vrf BASEDATOS 0.0.0.0 0.0.0.0 10.40.21.253
+ip route vrf OT 0.0.0.0 0.0.0.0 10.40.30.253
+!
+aaa group server radius RADIUS-TFG
+ ip vrf forwarding GESTION
+no ntp server 10.40.10.23
+no ntp server 10.40.10.24
+ntp server vrf GESTION 10.40.10.23
+ntp server vrf GESTION 10.40.10.24

@@ -1,0 +1,134 @@
+Cluster Name: edi-cluster
+Corosync Nodes:
+ edi01 edi02
+Pacemaker Nodes:
+ edi01 edi02
+
+Resources:
+  Group: edi-grupo
+    Resource: vg-edi (class=ocf provider=heartbeat type=LVM-activate)
+      Attributes: vg-edi-instance_attributes
+        vg_access_mode=system_id
+        vgname=vg_edi
+      Operations:
+        monitor: vg-edi-monitor-interval-30s
+          interval=30s timeout=90s
+        start: vg-edi-start-interval-0s
+          interval=0s timeout=90s
+        stop: vg-edi-stop-interval-0s
+          interval=0s timeout=90s
+    Resource: vg-copias (class=ocf provider=heartbeat type=LVM-activate)
+      Attributes: vg-copias-instance_attributes
+        vg_access_mode=system_id
+        vgname=vg_copias
+      Operations:
+        monitor: vg-copias-monitor-interval-30s
+          interval=30s timeout=90s
+        start: vg-copias-start-interval-0s
+          interval=0s timeout=90s
+        stop: vg-copias-stop-interval-0s
+          interval=0s timeout=90s
+    Resource: fs-edi (class=ocf provider=heartbeat type=Filesystem)
+      Attributes: fs-edi-instance_attributes
+        device=/dev/vg_edi/lv_edi
+        directory=/srv/edi
+        fstype=xfs
+        options=sync
+      Operations:
+        monitor: fs-edi-monitor-interval-20s
+          interval=20s timeout=40s
+        start: fs-edi-start-interval-0s
+          interval=0s timeout=60s
+        stop: fs-edi-stop-interval-0s
+          interval=0s timeout=60s
+    Resource: fs-copias (class=ocf provider=heartbeat type=Filesystem)
+      Attributes: fs-copias-instance_attributes
+        device=/dev/vg_copias/lv_copias
+        directory=/srv/copias
+        fstype=xfs
+      Operations:
+        monitor: fs-copias-monitor-interval-20s
+          interval=20s timeout=40s
+        start: fs-copias-start-interval-0s
+          interval=0s timeout=60s
+        stop: fs-copias-stop-interval-0s
+          interval=0s timeout=60s
+    Resource: nfs (class=ocf provider=heartbeat type=nfsserver)
+      Attributes: nfs-instance_attributes
+        nfs_no_notify=true
+        nfs_shared_infodir=/srv/edi/nfsinfo
+      Operations:
+        monitor: nfs-monitor-interval-10s
+          interval=10s timeout=20s
+        start: nfs-start-interval-0s
+          interval=0s timeout=40s
+        stop: nfs-stop-interval-0s
+          interval=0s timeout=20s
+    Resource: exp-edi (class=ocf provider=heartbeat type=exportfs)
+      Attributes: exp-edi-instance_attributes
+        clientspec=10.40.20.0/24
+        directory=/srv/edi/buzon
+        fsid=1
+        options=rw,sync
+      Operations:
+        monitor: exp-edi-monitor-interval-10s
+          interval=10s timeout=20s
+        start: exp-edi-start-interval-0s
+          interval=0s timeout=40s
+        stop: exp-edi-stop-interval-0s
+          interval=0s timeout=120s
+    Resource: exp-copias (class=ocf provider=heartbeat type=exportfs)
+      Attributes: exp-copias-instance_attributes
+        clientspec=10.40.200.0/24
+        directory=/srv/copias
+        fsid=2
+        options=rw,sync
+      Operations:
+        monitor: exp-copias-monitor-interval-10s
+          interval=10s timeout=20s
+        start: exp-copias-start-interval-0s
+          interval=0s timeout=40s
+        stop: exp-copias-stop-interval-0s
+          interval=0s timeout=120s
+    Resource: vip-edi (class=ocf provider=heartbeat type=IPaddr2)
+      Attributes: vip-edi-instance_attributes
+        cidr_netmask=24
+        ip=10.40.20.20
+      Operations:
+        monitor: vip-edi-monitor-interval-10s
+          interval=10s timeout=20s
+        start: vip-edi-start-interval-0s
+          interval=0s timeout=20s
+        stop: vip-edi-stop-interval-0s
+          interval=0s timeout=20s
+    Resource: vip-copias (class=ocf provider=heartbeat type=IPaddr2)
+      Attributes: vip-copias-instance_attributes
+        cidr_netmask=24
+        ip=10.40.200.20
+      Operations:
+        monitor: vip-copias-monitor-interval-10s
+          interval=10s timeout=20s
+        start: vip-copias-start-interval-0s
+          interval=0s timeout=20s
+        stop: vip-copias-stop-interval-0s
+          interval=0s timeout=20s
+
+Stonith Devices:
+  Resource: fence-sbd (class=stonith type=fence_sbd)
+    Attributes: fence-sbd-instance_attributes
+      devices=/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1
+      pcmk_delay_base=edi01:5s;edi02:0s
+    Operations:
+      monitor: fence-sbd-monitor-interval-60s
+        interval=60s
+
+Resources Defaults:
+  Meta Attrs: build-resource-defaults
+    resource-stickiness=1 (id: build-resource-stickiness)
+
+Cluster Properties: cib-bootstrap-options
+  cluster-infrastructure=corosync
+  cluster-name=edi-cluster
+  dc-version=3.0.3-1.0.1.el10-6d946f4
+  have-watchdog=true
+  last-lrm-refresh=1796935191

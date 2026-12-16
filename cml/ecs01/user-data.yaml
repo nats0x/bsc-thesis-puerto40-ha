@@ -1,0 +1,27 @@
+#cloud-config
+hostname: ecs01
+fqdn: ecs01.tfg.local
+manage_etc_hosts: true
+timezone: Europe/Madrid
+users:
+  - name: admlab
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: false
+chpasswd:
+  expire: false
+  users:
+    - {name: admlab, password: "********", type: text}
+ssh_pwauth: false
+package_update: true
+packages: [chrony]
+write_files:
+  - path: /etc/chrony/sources.d/tfg.sources
+    defer: true
+    content: |
+      server 10.40.10.23 iburst
+runcmd:
+  - sed -i 's/^pool /#pool /' /etc/chrony/chrony.conf
+  - systemctl restart chrony
+  - ufw allow from 10.40.10.0/24 to any port 22 proto tcp
+  - ufw --force enable

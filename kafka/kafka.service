@@ -1,0 +1,19 @@
+[Unit]
+Description=Apache Kafka en modo KRaft
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kafka
+Group=kafka
+Environment=LOG_DIR=/var/lib/kafka/logs
+ExecStart=/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=120
+LimitNOFILE=100000
+
+[Install]
+WantedBy=multi-user.target

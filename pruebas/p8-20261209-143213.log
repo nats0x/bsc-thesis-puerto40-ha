@@ -1,0 +1,13 @@
+14:32:14  coprar-09143213-0001.edi  entregado en 1 intento(s) y 0,7 s
+14:32:15  coprar-09143213-0002.edi  entregado en 1 intento(s) y 0,1 s
+14:32:16  coprar-09143213-0003.edi  entregado en 1 intento(s) y 0,1 s
+14:32:17  coprar-09143213-0004.edi  entregado en 1 intento(s) y 0,1 s
+14:32:19  coprar-09143213-0005.edi  entregado en 1 intento(s) y 0,2 s
+14:32:20  coprar-09143213-reenvio.edi  entregado. Es el duplicado que debe rechazarse.
+
+Mensajes entregados por SFTP: 5 de 5
+Mensajes que el mini-TOS ha registrado: 5
+Rechazados por duplicado: 1 (se esperaba 1)
+Envíos que necesitaron reintentos: 0
+Mayor tiempo de un envío: 0,7 s
+RESULTADO CORRECTO. No se ha perdido ni duplicado ningún mensaje.

@@ -1,0 +1,9 @@
+# TOSAPP service through the SCAN
+spring.datasource.url=jdbc:oracle:thin:@(DESCRIPTION=(CONNECT_TIMEOUT=10)(RETRY_COUNT=30)(RETRY_DELAY=3)(TRANSPORT_CONNECT_TIMEOUT=3)(ADDRESS=(PROTOCOL=TCP)(HOST=tos-db.tfg.local)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=TOSAPP)))
+spring.datasource.username=minitos
+spring.datasource.password=<contraseña de minitos>
+
+spring.kafka.bootstrap-servers=kaf01.tfg.local:9092,kaf02.tfg.local:9092
+
+# Only without the FAN events of the cluster
+#spring.datasource.oracleucp.ons-configuration=nodes=rac01.tfg.local:6200,rac02.tfg.local:6200

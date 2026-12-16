@@ -1,0 +1,17 @@
+[Unit]
+Description=ECS simulado del laboratorio del TFG
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ecs
+Group=ecs
+Environment=PYTHONUNBUFFERED=1
+Environment=ECS_BROKERS=kaf01.tfg.local:9092,kaf02.tfg.local:9092
+ExecStart=/opt/ecs/venv/bin/python /opt/ecs/ecs.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

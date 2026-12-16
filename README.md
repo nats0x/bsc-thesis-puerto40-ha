@@ -39,6 +39,7 @@ El mini-TOS es una aplicación Spring Boot con Java 25 que simula el TOS de la t
 <p align="center">
   <img src="docs/minitos-muelle.png" alt="Vista Muelle del mini-TOS" width="85%">
 </p>
+
 ## Licencia
 
 [CC BY-NC-ND 3.0 ES](https://creativecommons.org/licenses/by-nc-nd/3.0/es/), la misma que la memoria.

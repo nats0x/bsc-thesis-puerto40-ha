@@ -6,11 +6,11 @@
 
 **Infraestructura IT de alta disponibilidad para una terminal de contenedores automatizada**
 
-Trabajo final de grado del Grado de Ingeniería Informática de la [Universitat Oberta de Catalunya](https://www.uoc.edu), área de Administración de redes y sistemas operativos, curso 2026/2027.
+Trabajo final de grado del Grado de Ingeniería Informática de la [Universitat Oberta de Catalunya](https://www.uoc.edu).
 
-**Autor:** Alejandro Jesús Natera Ortiz  
-**Tutora:** Laura Pacheco Mees  
-**Profesor responsable:** David Bañeres Besora
+<p align="center">
+  <img src="docs/ficha.png" alt="Autor, tutora, profesor responsable, área y curso del trabajo" width="60%">
+</p>
 
 ## El laboratorio
 
@@ -24,19 +24,9 @@ El diseño se valida en un único servidor con Proxmox VE, que simula dos CPD co
 
 Este repositorio guarda las configuraciones, los *scripts* y el código del laboratorio, sin contraseñas ni direcciones públicas.
 
-| Carpeta | Contenido |
-|---|---|
-| [`proxmox/`](proxmox) | Extracto de las redes del *host* y de los discos compartidos de ASM |
-| [`cml/`](cml) | Configuración de los *switches* IOL-L2, VRF de los núcleos, cloud-init de RAD01, RAD02 y ECS01 y grúas simuladas |
-| [`oracle/`](oracle) | Reglas de udev, límites de `grid`, fichero de respuestas de Grid Infrastructure y copia de RMAN |
-| [`pfsense/`](pfsense) | Configuración de los dos *firewalls*, sin contraseñas ni claves |
-| [`pacemaker/`](pacemaker) | Configuración del clúster EDI |
-| [`kafka/`](kafka) | Configuración de los *brokers* y del tercer controlador y servicio de systemd |
-| [`minitos/`](minitos) | Código del mini-TOS, *scripts* de SQL, *scripts* de las pruebas P6 y P8 y diagramas UML |
-| [`bastionado/`](bastionado) | *Script* de bastionado de las máquinas Linux |
-| [`oscap/`](oscap) | Informes de OpenSCAP de cada máquina, antes y después del bastionado |
-| [`pruebas/`](pruebas) | Registros de las pruebas de fallo P2, P6, P8 y P9 |
-| [`docs/`](docs) | Guía de reconstrucción del laboratorio |
+<p align="center">
+  <img src="docs/contenido.png" alt="Carpetas del repositorio y su contenido" width="100%">
+</p>
 
 ## Reconstrucción
 
@@ -49,7 +39,6 @@ El mini-TOS es una aplicación Spring Boot con Java 25 que simula el TOS de la t
 <p align="center">
   <img src="docs/minitos-muelle.png" alt="Vista Muelle del mini-TOS" width="85%">
 </p>
-
 ## Licencia
 
 [CC BY-NC-ND 3.0 ES](https://creativecommons.org/licenses/by-nc-nd/3.0/es/), la misma que la memoria.

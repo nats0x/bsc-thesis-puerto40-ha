@@ -1,0 +1,40 @@
+! SW-SRV. Un puerto de acceso por VLAN hacia su bridge de Proxmox y hacia cada switch de acceso
+! Sin dirección de gestión, se administra desde la consola de CML
+!
+hostname SW-SRV
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name GESTION
+vlan 20
+ name APLICACION
+vlan 21
+ name BASE-DATOS
+vlan 30
+ name OT
+!
+interface range Ethernet0/0, Ethernet1/0, Ethernet2/0
+ description VLAN 10 hacia EXT-V10 (vmbr10), ACC-DC1 e2/0 y ACC-DC2 e2/0
+ switchport mode access
+ switchport access vlan 10
+!
+interface range Ethernet0/1, Ethernet1/1, Ethernet2/1
+ description VLAN 20 hacia EXT-V20 (vmbr20), ACC-DC1 e2/1 y ACC-DC2 e2/1
+ switchport mode access
+ switchport access vlan 20
+!
+interface range Ethernet0/2, Ethernet1/2, Ethernet2/2
+ description VLAN 21 hacia EXT-V21 (vmbr21), ACC-DC1 e2/2 y ACC-DC2 e2/2
+ switchport mode access
+ switchport access vlan 21
+!
+interface range Ethernet0/3, Ethernet1/3, Ethernet2/3
+ description VLAN 30 hacia EXT-V30 (vmbr30), ACC-DC1 e2/3 y ACC-DC2 e2/3
+ switchport mode access
+ switchport access vlan 30
+!
+interface range Ethernet0/0-3
+ spanning-tree portfast
+!
+end

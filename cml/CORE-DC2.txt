@@ -6,6 +6,7 @@ vtp mode transparent
 spanning-tree mode rapid-pvst
 spanning-tree vlan 21 priority 4096
 spanning-tree vlan 10,20,30 priority 8192
+spanning-tree vlan 10,20,21,30 hello-time 1
 !
 vlan 10
  name GESTION
@@ -37,7 +38,7 @@ interface Ethernet1/0
  switchport trunk allowed vlan 10,20,21,30
 !
 interface Ethernet1/1
- description Troncal hacia FW-INT-1 y FW-INT-2 (UMS-FW, vmbr100)
+ description Trunk hacia FW-DC1 y FW-DC2 (SW-FW, vmbr100)
  switchport trunk encapsulation dot1q
  switchport mode trunk
  switchport trunk allowed vlan 10,20,21,30

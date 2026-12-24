@@ -1,0 +1,40 @@
+! SW-FW. Troncal de los firewalls hacia los dos núcleos
+! Sin dirección de gestión, se administra desde la consola de CML
+!
+hostname SW-FW
+vtp mode transparent
+spanning-tree mode rapid-pvst
+!
+vlan 10
+ name GESTION
+vlan 20
+ name APLICACION
+vlan 21
+ name BASE-DATOS
+vlan 30
+ name OT
+!
+interface Ethernet0/0
+ description Trunk hacia CORE-DC1 e1/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,21,30
+!
+interface Ethernet0/1
+ description Trunk hacia CORE-DC2 e1/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,21,30
+!
+interface Ethernet0/2
+ description EXT-FW (bridge5, vmbr100), hacia FW-DC1 y FW-DC2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,21,30
+ spanning-tree portfast trunk
+!
+interface range Ethernet0/3, Ethernet1/0-3, Ethernet2/0-3
+ description Sin uso
+ shutdown
+!
+end

@@ -58,7 +58,7 @@
 		<disablechecksumoffloading></disablechecksumoffloading>
 		<ignoreiscwarning></ignoreiscwarning>
 		<mds_disable>0</mds_disable>
-		<gw_down_kill_states>all</gw_down_kill_states>
+		<gw_down_kill_states>none</gw_down_kill_states>
 		<use_mfs_tmp_size></use_mfs_tmp_size>
 		<use_mfs_var_size></use_mfs_var_size>
 	</system>
@@ -1370,8 +1370,8 @@
 		<defaultgw6></defaultgw6>
 	</gateways>
 	<revision>
-		<time>1796856270</time>
-		<description><![CDATA[admin@10.40.10.23 (Local Database): Leave CARP maintenance mode]]></description>
+		<time>1798327643</time>
+		<description><![CDATA[admin@10.40.10.23 (Local Database): Miscellaneous Advanced Settings saved]]></description>
 		<username><![CDATA[admin@10.40.10.23 (Local Database)]]></username>
 	</revision>
 	<cert>
@@ -1474,22 +1474,22 @@
 							<name>app01</name>
 							<address>10.40.20.11</address>
 							<port>8080</port>
-							<_index></_index>
 							<id>101</id>
+							<_index></_index>
 						</item>
 						<item>
 							<status>active</status>
 							<name>app02</name>
 							<address>10.40.20.12</address>
 							<port>8080</port>
-							<_index></_index>
 							<id>102</id>
+							<_index></_index>
 						</item>
 					</ha_servers>
 					<a_acl></a_acl>
 					<a_actionitems></a_actionitems>
 					<errorfiles></errorfiles>
-					<advanced></advanced>
+					<advanced>ZmFsbCAy</advanced>
 					<advanced_backend></advanced_backend>
 					<name>minitos</name>
 					<balance>roundrobin</balance>
@@ -1506,7 +1506,7 @@
 					<monitor_httpversion></monitor_httpversion>
 					<monitor_username></monitor_username>
 					<monitor_domain></monitor_domain>
-					<monitor_agentport></monitor_agentport>
+					<monitor_agentport>minitos</monitor_agentport>
 					<agent_check></agent_check>
 					<agent_port></agent_port>
 					<agent_inter></agent_inter>

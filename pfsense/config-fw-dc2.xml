@@ -57,7 +57,7 @@
 		<timezone>Europe/Madrid</timezone>
 		<disablechecksumoffloading></disablechecksumoffloading>
 		<mds_disable>0</mds_disable>
-		<gw_down_kill_states>all</gw_down_kill_states>
+		<gw_down_kill_states>none</gw_down_kill_states>
 		<use_mfs_tmp_size></use_mfs_tmp_size>
 		<use_mfs_var_size></use_mfs_var_size>
 	</system>
@@ -1364,9 +1364,9 @@
 		<defaultgw6></defaultgw6>
 	</gateways>
 	<revision>
-		<time>1796940342</time>
-		<description><![CDATA[(system): Generated new self-signed SSL/TLS certificate for HTTPS (6b1b2236ad004)]]></description>
-		<username><![CDATA[(system)]]></username>
+		<time>1798327665</time>
+		<description><![CDATA[admin@10.40.10.23 (Local Database): Miscellaneous Advanced Settings saved]]></description>
+		<username><![CDATA[admin@10.40.10.23 (Local Database)]]></username>
 	</revision>
 	<cert>
 		<refid>6b1594ce7373b</refid>
@@ -1374,14 +1374,6 @@
 		<autorenew>enabled</autorenew>
 		<type>server</type>
 		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJSkRSL3g5VkNNbmt3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakUxT1RSalpUY3pOek5pTUI0WERUSTJNVEl3TmpFM01ERXdNbG9YCkRUSTNNRFl5TkRFM01ERXdNbG93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZjR1pUWlc1elpTMDJZakUxT1RSagpaVGN6TnpOaU1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBNExlMGlEcmlkWnJSCmNWMTFRK1Q4VnNUOEpPWVNncm0vajgwUFQ2SGd3eTlxSUhrU0xnZ1A3aXFRcE9VeFhTUTJ0bWxFclVjUWxHbWUKdi95WUhKN0UvRWY4M3VZUlNWVWE4SG5PemhqS0tjekJmY0J5ei8rRWFseDg3SDNEYnIxTlluQUxSQ0dGSXY2awpsY3diVitOdlI0VmlEd0NSbW9mRTdWMERpV0lQUVhFMVI2ZVExSHpsK0dJQVhrOEIvS1F3TkFnV1ZMY2lGREpsCi9wWVhYZ041RW5QNU5KRGt0ZWkwaEdaSVRMVElORFpraWpESWtGYkRUWWdOOG5ORENiQkdCMHNUTHJvbDFOcWwKMFZLVEVhN0F5Z2RhTkpaTVBMcWdHRCtFVTZGYzlhc1U5ZVNra25WSHE2ODRsM0FWN2hPYVVCQjJ3Qit3bVgzSAo4Z0VxYXRsNFZ3SURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZKK2Q2enBWaUh5cDlaRllDalJjVld2bgpBU1UyTUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZYQm1VMlZ1YzJVdE5tSXgKTlRrMFkyVTNNemN6WW9JSUpEUi94OVZDTW5rd0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVndabE5sYm5ObExUWmlNVFU1TkdObE56TTNNMkl3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFEMkxzS2l0dFhxWXVpTHZsTlZyVHc5Sk1nMWIvVXluZzJFbmFrMjcKVkIrT2dlaU9JK3R3OEEzcU1ESGdPc3ZVb0NjOXhqdll2ZTErQWtzTVZhdEpzZ1lNYjZMdVVHc2M0UG1FeGZabgovdFNuSHRUd2V3U0g2UmtpUFRhYVB5QkYrbnA1emxsdEhPU09zdFhDb3VNQndRZVh1RS9xckJuSkFSazIwRVBXCmtraWFZVHVZSnBNYXRoZEhqNUUzL011Y1lNR0tLVHRvbmszSVhvSmtvdlRWZEs4VytqNWlBNVZ3Tlo0cER6SXMKRExxWlVlRE0xbnVUZDFKM2FaUXpnR05MYXZ2bHRuMmRkOXdZQm05cmF6RmVERko1SG1SZmp6ekcycEVBQnZSNQpkb2JnMGxNVi9NU2wxT1EzZXFaN3NMVXB5Y0ZIbkQ2QlNPcjkwL0xMdEN0T3UxUT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
-		<prv>********</prv>
-	</cert>
-	<cert>
-		<refid>6b1b2236ad004</refid>
-		<descr><![CDATA[GUI default (6b1b2236ad004)]]></descr>
-		<autorenew>enabled</autorenew>
-		<type>server</type>
-		<crt>LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUViekNDQTFlZ0F3SUJBZ0lJQjY0NlZIT1FVVDR3RFFZSktvWklodmNOQVFFTEJRQXdWakUwTURJR0ExVUUKQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlRaV3htTFZOcFoyNWxaQ0JEWlhKMGFXWnBZMkYwWlRFZQpNQndHQTFVRUF4TVZabmN0WkdNd01pMDJZakZpTWpJek5tRmtNREEwTUI0WERUSTJNVEl4TURJeU1EVTBNbG9YCkRUSTNNRFl5T0RJeU1EVTBNbG93VmpFME1ESUdBMVVFQ2hNcmNHWlRaVzV6WlNCSFZVa2daR1ZtWVhWc2RDQlQKWld4bUxWTnBaMjVsWkNCRFpYSjBhV1pwWTJGMFpURWVNQndHQTFVRUF4TVZabmN0WkdNd01pMDJZakZpTWpJegpObUZrTURBME1JSUJJakFOQmdrcWhraUc5dzBCQVFFRkFBT0NBUThBTUlJQkNnS0NBUUVBbThLaVBlcmw2M1RuCjhncXBRS3dOcGhINVVsUmJFUFo5clN0SU1nKzhQWG9wVzZaM04yaDQvSk9PY1Q2VG5RMC9IYjZ1NXI1cXRscGIKK0xwS0k0Z2Vpa1o2K2p0YTcvUUx0VU1ZTDlRSTJrNlgyQ1hHL3RoS0FpS1AvYUR0cnZpQTNvTVJCZXJBdzZ6Qgp2SXhUdUpDMjRKUXZBa2FwcGIvR2d3b0tHRXVVbUZla0ZPb3NYU1h1eS9kaG00THdZdGxOUjQ5SkFzS0ZzK0JnCldYemNuZDVDeE5oUVZHQ1VPbTgrU2tkWGtxNncxNUpLSzNXYWY3QWM4UjhSNmd5TEk5UkJuTjdsWVJrVXpqS08KcENISG54YkxrdWNEQkd5Lzl6MElXUWU3K2tmZjRkYzFKWTZBY3pFUEdubUlnWGYvbDIzMHczMmIrM3VBK1VXbApEQWJWTy91ZVN3SURBUUFCbzRJQlB6Q0NBVHN3Q1FZRFZSMFRCQUl3QURBUkJnbGdoa2dCaHZoQ0FRRUVCQU1DCkJrQXdDd1lEVlIwUEJBUURBZ1dnTURNR0NXQ0dTQUdHK0VJQkRRUW1GaVJQY0dWdVUxTk1JRWRsYm1WeVlYUmwKWkNCVFpYSjJaWElnUTJWeWRHbG1hV05oZEdVd0hRWURWUjBPQkJZRUZDNkZldFVMOEg5eVl6a280MjlzOEdWRQpWMXJETUc4R0ExVWRJd1JvTUdhaFdxUllNRll4TkRBeUJnTlZCQW9USzNCbVUyVnVjMlVnUjFWSklHUmxabUYxCmJIUWdVMlZzWmkxVGFXZHVaV1FnUTJWeWRHbG1hV05oZEdVeEhqQWNCZ05WQkFNVEZXWjNMV1JqTURJdE5tSXgKWWpJeU16WmhaREF3TklJSUI2NDZWSE9RVVQ0d0p3WURWUjBsQkNBd0hnWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRgpCd01DQmdnckJnRUZCUWdDQWpBZ0JnTlZIUkVFR1RBWGdoVm1keTFrWXpBeUxUWmlNV0l5TWpNMllXUXdNRFF3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFGakZsUmNGem9iZVRuQi9yOWtLZitiamRkYWpQY1FUOEJRbDlkU2sKSVorRmtxZHU4WmtmMnhuV2tBQXAyZzNvKzhpNVlmcEk1MzNUNGczc0loVStJeDFjZXpZK1ZmejRpU1pGdTgwUwpVZTZBdVJEd2d6T1pJQW1EQTFJVndQZk5TWUtGc1Fya1JxQ3k5TCt4Y2hZMy9jYjRQUXRSRW1DVEtNUkt3MHhoCkZLdE1uMnVnTytLaDFPdGxzVERnYnFaUlkrbnJYZmhKVXNiSkxmRDF5T1BsU0cvVk1JRlRWZWx1R2o4N1lJdG8KcG41MlNqQWFjWGF0dXN4MzFnQ2txL3VHeVRwQURWc0ZuMmF4WWM0Vld0SVZUOWFoaTVFcHFlZ1VMWWdocXFPQgo3enBzTEhZaEJTWldGdHlCK1cxNlBQcUZka0NXc0d2SEV4Q2NibGxlRjdhRGphMD0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=</crt>
 		<prv>********</prv>
 	</cert>
 	<installedpackages>
@@ -1474,22 +1466,22 @@
 							<name>app01</name>
 							<address>10.40.20.11</address>
 							<port>8080</port>
-							<_index></_index>
 							<id>101</id>
+							<_index></_index>
 						</item>
 						<item>
 							<status>active</status>
 							<name>app02</name>
 							<address>10.40.20.12</address>
 							<port>8080</port>
-							<_index></_index>
 							<id>102</id>
+							<_index></_index>
 						</item>
 					</ha_servers>
 					<a_acl></a_acl>
 					<a_actionitems></a_actionitems>
 					<errorfiles></errorfiles>
-					<advanced></advanced>
+					<advanced>ZmFsbCAy</advanced>
 					<advanced_backend></advanced_backend>
 					<name>minitos</name>
 					<balance>roundrobin</balance>
@@ -1506,7 +1498,7 @@
 					<monitor_httpversion></monitor_httpversion>
 					<monitor_username></monitor_username>
 					<monitor_domain></monitor_domain>
-					<monitor_agentport></monitor_agentport>
+					<monitor_agentport>minitos</monitor_agentport>
 					<agent_check></agent_check>
 					<agent_port></agent_port>
 					<agent_inter></agent_inter>
@@ -1607,7 +1599,7 @@
 		<pfsyncinterface>opt6</pfsyncinterface>
 		<synchronizetoip></synchronizetoip>
 		<username></username>
-		<password>********</password>
+		<password></password>
 	</hasync>
 	<virtualip>
 		<vip>

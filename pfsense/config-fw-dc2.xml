@@ -1482,7 +1482,7 @@
 					<a_actionitems></a_actionitems>
 					<errorfiles></errorfiles>
 					<advanced>ZmFsbCAy</advanced>
-					<advanced_backend></advanced_backend>
+					<advanced_backend>b3B0aW9uIHJlZGlzcGF0Y2ggMQ==</advanced_backend>
 					<name>minitos</name>
 					<balance>roundrobin</balance>
 					<balance_urilen></balance_urilen>
@@ -1502,7 +1502,7 @@
 					<agent_check></agent_check>
 					<agent_port></agent_port>
 					<agent_inter></agent_inter>
-					<connection_timeout>3000</connection_timeout>
+					<connection_timeout>300</connection_timeout>
 					<server_timeout></server_timeout>
 					<retries></retries>
 					<stats_enabled></stats_enabled>

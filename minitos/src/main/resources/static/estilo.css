@@ -351,18 +351,21 @@ th:last-child, td:last-child { padding-right: 20px; }
 .escena text { font-family: var(--letra); }
 .escena .buque { cursor: pointer; text-decoration: none; }
 .escena .buque:focus-visible { outline: none; }
-.escena .buque:focus-visible .casco, .escena .buque:hover .casco { stroke: var(--cian); stroke-width: 2; }
-.escena .rotulo-buque { fill: var(--azul); font-size: 14px; font-weight: 600; }
+.escena .casco { fill: var(--azul); }
+.escena .buque:focus-visible .casco, .escena .buque:hover .casco { stroke: var(--azul); stroke-width: 4; }
+.escena .buque:focus-visible .rotulo-buque, .escena .buque:hover .rotulo-buque { text-decoration: underline; }
+.escena .rotulo-buque, .escena .rotulo-avance { fill: var(--azul); font-size: 14px; font-weight: 600; }
 .escena .rotulo-viaje { fill: var(--tinta-2); font-size: 12.5px; }
 .escena .rotulo-grua { fill: var(--tinta); font-size: 12px; font-weight: 600; }
 .escena .metros { fill: var(--tinta-3); font-size: 11.5px; }
-.escena .naviera { fill: #ffffff; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; }
 .escena .sin-buques { fill: var(--tinta-2); font-size: 13px; }
 
-.bloques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
-.bloque figcaption { display: flex; align-items: baseline; gap: 10px; margin-bottom: 2px; color: var(--tinta-2); font-size: 0.8125rem; }
-.bloque figcaption b { color: var(--tinta); font-size: 0.9375rem; }
-.bloque svg { display: block; }
+.bloques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+.bloques:has(.bloque) { padding: 18px 24px 4px; background: #eef0f4; overflow: hidden; }
+.bloque figcaption { display: flex; align-items: baseline; gap: 10px; margin-bottom: 7px; color: var(--tinta-2); font-size: 0.8125rem; }
+.bloque figcaption b { color: var(--azul); font-size: 0.9375rem; }
+.bloque .ocupacion { margin-left: auto; }
+.bloque svg { display: block; overflow: visible; }
 .bloque text { font-family: var(--letra); fill: var(--tinta-3); font-size: 10.5px; }
 
 .pestanas { display: flex; padding: 0 8px; overflow-x: auto; border-bottom: 1px solid var(--linea); }

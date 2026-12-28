@@ -246,7 +246,7 @@
     const clave = PROPIETARIOS[propietario] ? propietario : 'OTRO';
     if (!tonos.has(clave)) {
       const base = PROPIETARIOS[propietario] || COLOR_OTRO;
-      tonos.set(clave, { clave, base, techo: mezclar(base, '#ffffff', 0.34), lado: mezclar(base, '#000000', 0.3), borde: mezclar(base, '#000000', 0.48) });
+      tonos.set(clave, { clave, base, lado: mezclar(base, '#000000', 0.3), borde: mezclar(base, '#000000', 0.48) });
     }
     return tonos.get(clave);
   }
@@ -264,199 +264,230 @@
     s('rect', { width: 6, height: 6, fill: '#ffd7d9' }), s('rect', { width: 2.2, height: 6, fill: '#da1e28' })));
   document.querySelector('.simbolos').append(definiciones);
 
-  // Draws a container in perspective
-  function contenedor(padre, x, y, m, propietario, conTecho, conLateral, texto) {
+  // Container seen from above
+  function contenedor(x, y, largo, ancho, propietario) {
     const t = tonosDe(propietario);
-    const ancho = m.w - m.hueco;
-    const g = s('g', { class: 'cont', 'data-globo': texto || null, stroke: t.borde, 'stroke-width': 0.6, 'stroke-linejoin': 'round' });
-    if (conLateral) g.append(s('path', { d: `M${x + ancho} ${y}l${m.dx} ${-m.dy}v${m.h}l${-m.dx} ${m.dy}z`, fill: t.lado }));
-    if (conTecho) g.append(s('path', { d: `M${x} ${y}l${m.dx} ${-m.dy}h${ancho}l${-m.dx} ${m.dy}z`, fill: t.techo }));
-    g.append(s('rect', { x, y, width: ancho, height: m.h, fill: m.chapa ? `url(#chapa-${t.clave})` : t.base }));
-    padre.append(g);
+    return caja(x, y, largo, ancho, `url(#chapa-${t.clave})`, { stroke: t.borde, 'stroke-width': 0.6 });
   }
 
-  const alturaDe = pila => pila.filter(Boolean).length;
-
-  // Draws a grid of stacks from back to front
-  function apilar(padre, pilas, x0, yBase, m, rotulo) {
-    const filas = pilas[0] ? pilas[0].length : 0;
-    for (let f = filas; f >= 1; f--) {
-      for (let b = 1; b <= pilas.length; b++) {
-        const pila = pilas[b - 1][f - 1];
-        const altura = alturaDe(pila);
-        const vecina = b < pilas.length ? alturaDe(pilas[b][f - 1]) : 0;
-        for (let a = 1; a <= altura; a++) {
-          contenedor(padre, x0 + (b - 1) * m.w + (f - 1) * m.dx, yBase - (f - 1) * m.dy - a * m.h, m,
-            pila[a - 1], a === altura, a > vecina, rotulo ? rotulo(b, f, a, pila[a - 1]) : null);
-        }
+  // Stacks seen from above. Only the top container is seen, under the shadow of the higher stacks next to it
+  function dibujarPilas(padre, pilas, xBahia, yFila, largo, ancho, rotulo) {
+    const ocupados = (b, f) => (pilas[b - 1] && pilas[b - 1][f - 1] ? pilas[b - 1][f - 1].filter(Boolean) : []);
+    const izquierda = xBahia(1) < xBahia(2) ? -1 : 1;
+    for (let b = 1; b <= pilas.length; b++) {
+      for (let f = 1; f <= pilas[b - 1].length; f++) {
+        const pila = ocupados(b, f);
+        const altura = pila.length;
+        const propietario = pila[altura - 1];
+        const x = xBahia(b), y = yFila(f);
+        const lateral = Math.min(largo, Math.max(0, ocupados(b + izquierda, f).length - altura) * 1.5);
+        const superior = Math.min(ancho, Math.max(0, ocupados(b, f - 1).length - altura) * 1.5);
+        const g = s('g', { 'data-globo': altura && rotulo ? rotulo(b, f, altura, propietario) : null });
+        if (altura) g.append(contenedor(x, y, largo, ancho, propietario));
+        if (lateral) g.append(caja(x, y, lateral, ancho, '#161616', { opacity: 0.32 }));
+        if (superior) g.append(caja(x + lateral, y, largo - lateral, superior, '#161616', { opacity: 0.32 }));
+        padre.append(g);
       }
     }
   }
 
   function leyendaPropietarios(cuenta) {
-    const m = { w: 22, h: 9, dx: 4, dy: 3, hueco: 0, chapa: true };
     return Object.keys(PROPIETARIOS).map(p => {
-      const dibujo = s('svg', { width: 28, height: 14, 'aria-hidden': 'true' });
-      contenedor(dibujo, 1, 4, m, p, true, true);
+      const dibujo = s('svg', { width: 25, height: 11, 'aria-hidden': 'true' }, contenedor(0.5, 0.5, 24, 10, p));
       return h('li', null, dibujo, p, cuenta ? h('b', null, num(cuenta[p] || 0)) : null);
     });
   }
 
   const ACERO = '#4b566b';
-  const ACERO_CLARO = '#98a2b5';
+  const ACERO_CLARO = '#a3acbc';
+  // Heights of the quay, seen from above, from the land to the sea
+  const PLANTA = { tierra: 20, carrilTierra: 52, carrilMar: 98, canto: 114, buque: 124, manga: 78, agua: 268, alto: 294 };
+  const caja = (x, y, width, height, fill, otros) => s('rect', { x, y, width, height, fill, ...otros });
+  const trazo = (d, stroke, ancho, otros) => s('path', { d, stroke, 'stroke-width': ancho, fill: 'none', ...otros });
 
-  function dibujarGrua(svg, g, xc, yq, enBuque) {
-    const libre = g.escalaId === null || g.escalaId === undefined;
-    const fx = 9, fy = 7;
-    const yv = yq - 132;
-    const linea = (x1, y1, x2, y2, color, ancho) => s('line', { x1, y1, x2, y2, stroke: color, 'stroke-width': ancho, 'stroke-linecap': 'square' });
+  // Position of the bays on deck. Bay 1 is next to the bow and two bays are behind the bridge
+  function cubiertaDe(e, plano, x) {
+    const x0 = x(e.desdeMetro), x1 = x(e.hastaMetro);
+    const bahias = plano ? plano.bahias : 10;
+    const filas = plano ? plano.filas : 6;
+    const proa = Math.min(104, (x1 - x0) * 0.26);
+    const aPopa = bahias > 7 ? 2 : 0;
+    const paso = (x1 - proa * 0.72 - x0 - 46) / bahias;
+    const xBahia = n => x0 + 12 + (bahias - n) * paso + (bahias - n < aPopa ? 0 : 34);
+    return { x0, x1, proa, bahias, filas, xBahia, largo: paso - 3.5, alto: (PLANTA.manga - 16) / filas, xPuente: x0 + 12 + aPopa * paso };
+  }
+
+  // The boom of a crane reaches over the ship, and it is raised when the crane is free
+  function dibujarGrua(svg, g, xc, e, cubierta) {
+    const { tierra, carrilTierra, carrilMar, buque, manga } = PLANTA;
+    const color = e ? ACERO : ACERO_CLARO;
+    const punta = e ? buque + manga + 5 : carrilMar + 12;
     const grupo = s('g', {
       class: 'grua',
-      'data-globo': `Grúa ${g.nombre}\n${libre ? 'Libre' : 'Trabajando' + (enBuque ? ' en ' + enBuque.buque : '')}\nMetro ${g.posicionMetro} del muelle`,
+      'data-globo': `Grúa ${g.nombre}\n${e ? 'Trabajando en ' + e.buque : 'Libre'}\nMetro ${g.posicionMetro} del muelle`,
     });
-    grupo.append(linea(xc - 22 + fx, yq - fy, xc - 22 + fx, yv - fy, ACERO_CLARO, 2.4), linea(xc + 22 + fx, yq - fy, xc + 22 + fx, yv - fy, ACERO_CLARO, 2.4),
-      linea(xc - 22 + fx, yv - fy, xc + 22 + fx, yv - fy, ACERO_CLARO, 3), linea(xc - 22 + fx, yq - fy - 26, xc + 22 + fx, yq - fy - 26, ACERO_CLARO, 2));
-    grupo.append(s('rect', { x: xc - 13 + fx, y: yv - fy - 14, width: 30, height: 13, fill: '#e3e7ee', stroke: ACERO, 'stroke-width': 1 }));
-    const cima = { x: xc + 2, y: yv - 42 };
-    const punta = libre ? { x: xc - 15, y: yv - 66 } : { x: xc - 34, y: yv + 27 };
-    const cola = { x: xc + 2 * fx, y: yv - 2 * fy };
-    grupo.append(linea(cima.x, cima.y, punta.x, punta.y, ACERO, 1.2), linea(cima.x, cima.y, cola.x, cola.y, ACERO, 1.2),
-      linea(cola.x, cola.y, xc, yv, ACERO, 4), linea(xc, yv, punta.x, punta.y, ACERO, 4));
-    if (!libre) {
-      const cx = xc - 20, cy = yv + 16, yb = yq - 96;
-      const m = { w: 26, h: 8, dx: 2.6, dy: 2.1, hueco: 0, chapa: true };
-      grupo.append(linea(cx - 6, cy, cx - 6, yb, ACERO, 0.8), linea(cx + 6, cy, cx + 6, yb, ACERO, 0.8),
-        s('rect', { x: cx - 5, y: cy - 4, width: 10, height: 5, fill: ACERO }), linea(cx - 12, yb, cx + 12, yb, ACERO, 2.4));
-      contenedor(grupo, cx - 13, yb + 2, m, Object.keys(PROPIETARIOS)[g.nombre.charCodeAt(g.nombre.length - 1) % 5], true, true);
+    if (e) grupo.append(caja(xc + 1, buque - 4, 11, manga + 13, '#161616', { opacity: 0.16 }));
+    // Portal, with the wheels on both rails
+    grupo.append(caja(xc - 21, carrilTierra - 1.5, 42, 3, color), caja(xc - 21, carrilMar - 1.5, 42, 3, color),
+      caja(xc - 21, carrilTierra, 3, carrilMar - carrilTierra, color), caja(xc + 18, carrilTierra, 3, carrilMar - carrilTierra, color),
+      caja(xc - 26, carrilTierra - 3, 13, 6, color), caja(xc + 13, carrilTierra - 3, 13, 6, color),
+      caja(xc - 26, carrilMar - 3, 13, 6, color), caja(xc + 13, carrilMar - 3, 13, 6, color));
+    // Lattice boom
+    let celosia = '';
+    for (let y = tierra; y + 7 <= punta; y += 7) celosia += `M${xc - 4} ${y}l8 7M${xc + 4} ${y}l-8 7`;
+    grupo.append(caja(xc - 4, tierra, 8, punta - tierra, '#ffffff', { opacity: 0.72 }), trazo(celosia, color, 0.8),
+      caja(xc - 5, tierra, 2.2, punta - tierra, color), caja(xc + 2.8, tierra, 2.2, punta - tierra, color), caja(xc - 5, punta - 2, 10, 2, color));
+    // Machinery house
+    grupo.append(caja(xc - 10, carrilTierra - 14, 20, 20, '#ffffff', { stroke: color, 'stroke-width': 1.4 }),
+      trazo(`M${xc - 6} ${carrilTierra - 8}h12m-12 4h12m-12 4h12`, color, 1.6));
+    // Trolley over one of the rows, with a container
+    if (e) {
+      const n = g.nombre.charCodeAt(g.nombre.length - 1);
+      const y = buque + 7 + (1 + n * 2 % (cubierta.filas - 1)) * cubierta.alto;
+      const x = xc - cubierta.largo / 2 - 1.5, largo = cubierta.largo + 3, ancho = cubierta.alto + 1;
+      grupo.append(caja(xc - 8, y - 6, 16, 8, ACERO), caja(x + 3.6, y + 3.6, largo, ancho, '#161616', { opacity: 0.3 }),
+        contenedor(x, y, largo, ancho, Object.keys(PROPIETARIOS)[n % 5]));
     }
-    grupo.append(linea(xc - 22, yv, xc - 22 + fx, yv - fy, ACERO, 2.4), linea(xc + 22, yv, xc + 22 + fx, yv - fy, ACERO, 2.4),
-      linea(xc - 22, yq, xc - 22, yv, ACERO, 3.2), linea(xc + 22, yq, xc + 22, yv, ACERO, 3.2),
-      linea(xc - 24, yv, xc + 24, yv, ACERO, 4.4), linea(xc - 22, yq - 26, xc + 22, yq - 26, ACERO, 2.4),
-      linea(xc - 22, yv, cima.x, cima.y, ACERO, 2), linea(xc + 22, yv, cima.x, cima.y, ACERO, 2));
-    grupo.append(s('text', { class: 'rotulo-grua', x: libre ? punta.x + 4 : cima.x, y: (libre ? punta.y : cima.y) - 8, 'text-anchor': 'middle' },
-      libre ? g.nombre + ', libre' : g.nombre));
+    grupo.append(s('text', { class: 'rotulo-grua', x: xc, y: tierra - 7, 'text-anchor': 'middle' }, e ? g.nombre : g.nombre + ', libre'));
     svg.append(grupo);
   }
 
-  function dibujarBuque(svg, e, plano, x0, x1, yw) {
-    const yd = yw - 30;
+  function dibujarBuque(svg, e, plano, cubierta) {
+    const { x0, x1, proa, bahias, filas, xBahia, largo, alto, xPuente: xp } = cubierta;
+    const y0 = PLANTA.buque, y1 = y0 + PLANTA.manga, yc = (y0 + y1) / 2;
     const movimientos = `${num(e.movHechos)} de ${num(e.movPrevistos)} movimientos`;
     const enlace = s('a', {
       class: 'buque', href: '#/plano/' + e.id,
       'aria-label': `${e.buque}, viaje ${e.viaje}, atracado del metro ${e.desdeMetro} al ${e.hastaMetro}. ${movimientos}. Abrir su plano de carga.`,
       'data-globo': `${e.buque}, de ${e.naviera}\nViaje ${e.viaje}\nAtraque ${dia(e.atraque)}, ${hora(e.atraque)}\nSalida ${dia(e.salida)}, ${hora(e.salida)}\nMuelle del metro ${e.desdeMetro} al ${e.hastaMetro}\n${movimientos}`,
     });
-    const filas = plano ? plano.filas : 6;
-    const m = { w: 0, h: 9, dx: 2.6, dy: 2.1, hueco: 2, chapa: true };
-    const fondoX = filas * m.dx, fondoY = filas * m.dy;
-    const casco = `M${x0 + 12} ${yw}L${x0 + 2} ${yd + 8}V${yd}H${x1 - 74}l6 -7H${x1 - 2}Q${x1 - 7} ${yw - 9} ${x1 - 36} ${yw}Z`;
-    const recorte = 'casco-' + e.id;
-    enlace.append(s('path', { d: `M${x0 + 2} ${yd}l${fondoX} ${-fondoY}H${x1 - 74 + fondoX}l${-fondoX} ${fondoY}z`, fill: '#3d3d94' }),
-      s('clipPath', { id: recorte }, s('path', { d: casco })),
-      s('path', { class: 'casco', d: casco, fill: AZUL, stroke: AZUL, 'stroke-width': 1, 'stroke-linejoin': 'round' }),
-      s('rect', { x: x0, y: yw - 5, width: x1 - x0, height: 5, fill: '#b23a2b', 'clip-path': `url(#${recorte})` }),
-      s('text', { class: 'naviera', x: x0 + (x1 - x0) * 0.52, y: yd + 20, 'text-anchor': 'middle' }, e.naviera.toUpperCase()));
-    const xp = x0 + 40;
-    enlace.append(s('rect', { x: x0 + 16, y: yd - 40, width: 15, height: 40, fill: AZUL }),
-      s('rect', { x: x0 + 16, y: yd - 34, width: 15, height: 6, fill: '#73edff' }),
-      s('path', { d: `M${xp + 46} ${yd - 54}l8 -6v54l-8 6z`, fill: '#c9cfda' }),
-      s('path', { d: `M${xp} ${yd - 54}l8 -6h46l-8 6z`, fill: '#ffffff', stroke: '#c9cfda', 'stroke-width': 0.6 }),
-      s('rect', { x: xp, y: yd - 54, width: 46, height: 54, fill: '#f4f6f9', stroke: '#c9cfda', 'stroke-width': 0.6 }),
-      s('rect', { x: xp - 7, y: yd - 64, width: 60, height: 10, fill: '#f4f6f9', stroke: '#c9cfda', 'stroke-width': 0.6 }),
-      s('rect', { x: xp - 4, y: yd - 61, width: 54, height: 3.4, fill: '#1c2340' }),
-      s('path', { d: `M${xp + 23} ${yd - 64}v-18m-7 6h14`, stroke: ACERO, 'stroke-width': 1.4, fill: 'none' }));
-    for (let piso = 1; piso <= 5; piso++) {
-      enlace.append(s('line', { x1: xp + 5, x2: xp + 41, y1: yd - 54 + piso * 9, y2: yd - 54 + piso * 9, stroke: '#1c2340', 'stroke-width': 2, 'stroke-dasharray': '3 2.4' }));
+    // Hull with the stern on the left. The deck is the same shape, some pixels inside
+    const contorno = d => {
+      const popa = x0 + d, pico = x1 - 2 - d * 1.9, a = y0 + d, b = y1 - d, r = 14 - d;
+      return `M${popa + r} ${a}H${x1 - proa}C${x1 - proa * 0.5} ${a} ${pico - proa * 0.16} ${yc - 16} ${pico} ${yc - 3}Q${pico + 2} ${yc} ${pico} ${yc + 3}`
+        + `C${pico - proa * 0.16} ${yc + 16} ${x1 - proa * 0.5} ${b} ${x1 - proa} ${b}H${popa + r}Q${popa} ${b} ${popa} ${b - r}V${a + r}Q${popa} ${a} ${popa + r} ${a}Z`;
+    };
+    enlace.append(s('path', { d: contorno(0), fill: '#0b6f86', opacity: 0.22, transform: 'translate(5 6)' }),
+      s('path', { class: 'casco', d: contorno(0) }), s('path', { d: contorno(4), fill: '#d5dbe6' }));
+    for (let n = 1; n <= bahias; n++) enlace.append(caja(xBahia(n) - 0.5, y0 + 7.5, largo + 1, y1 - y0 - 15, '#b9c2d1'));
+    const pilas = [];
+    for (let b = 0; b < bahias; b++) {
+      pilas.push([]);
+      for (let f = 0; f < filas; f++) pilas[b].push([]);
     }
-    if (plano && plano.contenedores.length) {
-      const desde = xp + 46 + 20, hasta = x1 - 74 - 6;
-      m.w = Math.max(10, Math.min(40, Math.floor((hasta - desde) / plano.bahias)));
-      const pilas = Array.from({ length: plano.bahias }, () => Array.from({ length: plano.filas }, () => []));
-      for (let i = 0; i < plano.contenedores.length; i++) {
-        const c = plano.contenedores[i];
-        pilas[c.bahia - 1][c.fila - 1][c.altura - 1] = c.codigo.slice(0, 4);
-      }
-      const carga = s('g');
-      apilar(carga, pilas, desde + (hasta - desde - m.w * plano.bahias) / 2, yd, m);
-      enlace.append(carga);
+    const contenedores = plano ? plano.contenedores : [];
+    for (let i = 0; i < contenedores.length; i++) {
+      const c = contenedores[i];
+      pilas[c.bahia - 1][c.fila - 1][c.altura - 1] = c.codigo.slice(0, 4);
     }
-    svg.append(enlace,
-      s('text', { class: 'rotulo-buque', x: x0 + 12, y: yw + 19 }, e.buque),
-      s('text', { class: 'rotulo-viaje', x: x0 + 12, y: yw + 36 }, `${e.viaje}, ${movimientos}`));
+    dibujarPilas(enlace, pilas, xBahia, fila => y0 + 8 + (fila - 1) * alto, largo, alto - 0.8);
+    // Funnel, accommodation and bridge
+    enlace.append(caja(xp + 1.5, yc - 12, 10, 24, AZUL, { rx: 2 }), caja(xp + 4.5, yc - 12, 4, 24, '#73edff'),
+      caja(xp + 17, y0 + 2, 14, y1 - y0 + 2, '#161616', { opacity: 0.25 }),
+      caja(xp + 14, y0 + 7, 9, y1 - y0 - 14, '#ffffff', { stroke: '#8d93a1', 'stroke-width': 0.8 }),
+      caja(xp + 21, y0 - 2, 8, y1 - y0 + 4, '#ffffff', { stroke: '#8d93a1', 'stroke-width': 0.8, rx: 1 }),
+      caja(xp + 25.5, y0, 2, y1 - y0, '#1c2340'), trazo(`M${xp + 18.5} ${yc - 7}v14`, ACERO, 2),
+      s('circle', { cx: xp + 18.5, cy: yc - 18, r: 2.4, fill: '#d5dbe6', stroke: '#8d93a1', 'stroke-width': 0.8 }),
+      s('circle', { cx: xp + 18.5, cy: yc + 18, r: 2.4, fill: '#d5dbe6', stroke: '#8d93a1', 'stroke-width': 0.8 }));
+    // Breakwater and mast at the bow
+    enlace.append(trazo(`M${x1 - proa * 0.55} ${yc - 23}l${proa * 0.12} 23l${-proa * 0.12} 23`, '#8d93a1', 1.6),
+      s('circle', { cx: x1 - proa * 0.24, cy: yc, r: 2.2, fill: ACERO }));
+    // Work done
+    const parte = e.movPrevistos ? Math.min(1, e.movHechos / e.movPrevistos) : 0;
+    enlace.append(caja(x0, y1 + 14, x1 - x0, 4, '#a9e2ef'), caja(x0, y1 + 14, (x1 - x0) * parte, 4, AZUL),
+      s('text', { class: 'rotulo-buque', x: x0, y: y1 + 35 }, e.buque),
+      s('text', { class: 'rotulo-avance', x: x1, y: y1 + 35, 'text-anchor': 'end' }, `${Math.round(100 * parte)}${ESPACIO}%`),
+      s('text', { class: 'rotulo-viaje', x: x0, y: y1 + 52 }, `${e.viaje}, ${movimientos}`));
+    svg.append(enlace);
   }
 
   function dibujarMuelle(cont, muelle, planos) {
+    const { carrilTierra, carrilMar, canto, buque, manga, agua, alto } = PLANTA;
+    const largo = muelle.longitudMuelle;
     const ancho = Math.max(880, Math.floor(cont.clientWidth));
-    const alto = 318, margen = 36;
-    const yw = 244, yq = yw - 12;
-    const x = metros => margen + metros / muelle.longitudMuelle * (ancho - 2 * margen);
+    const margen = 36;
+    const x = metros => margen + metros / largo * (ancho - 2 * margen);
     const atracados = muelle.escalas.filter(e => e.estado === 'EN_OPERACION');
     const svg = s('svg', {
       width: ancho, height: alto, viewBox: `0 0 ${ancho} ${alto}`, role: 'group',
-      'aria-label': `Muelle de ${muelle.longitudMuelle} metros visto desde el mar, con ${atracados.length === 1 ? 'un buque atracado' : atracados.length + ' buques atracados'} y ${muelle.gruas.length} grúas.`,
+      'aria-label': `Muelle de ${largo} metros visto desde arriba, con ${atracados.length === 1 ? 'un buque atracado' : atracados.length + ' buques atracados'} y ${muelle.gruas.length} grúas.`,
     });
-    svg.append(s('rect', { x: 0, y: yw, width: ancho, height: 44, fill: '#d9f8ff' }));
-    for (let i = 0; i < ancho / 46; i++) {
-      const ox = (i * 131) % ancho, oy = yw + 9 + (i * 17) % 30;
-      svg.append(s('line', { x1: ox, x2: ox + 16, y1: oy, y2: oy, stroke: '#a8e8f6', 'stroke-width': 1.2 }));
+    // Apron with the crane rails and the lanes, water and edge of the quay
+    svg.append(caja(0, 30, ancho, canto - 30, '#eef0f4'), caja(0, canto, ancho, agua - canto, '#d9f8ff'), caja(0, canto - 3, ancho, 7, '#aab2c0'),
+      trazo(`M0 ${carrilTierra - 1.5}h${ancho}m0 3h${-ancho}M0 ${carrilMar - 1.5}h${ancho}m0 3h${-ancho}`, '#b4bcc9', 1),
+      trazo(`M0 ${carrilTierra + 11.5}h${ancho}M0 ${carrilTierra + 23}h${ancho}M0 ${carrilTierra + 34.5}h${ancho}`, '#ffffff', 1.6, { 'stroke-dasharray': '14 10' }));
+    // Bollards and fenders
+    const yBolardo = canto - 7;
+    for (let metros = 0; metros <= largo; metros += 25) {
+      svg.append(s('circle', { cx: x(metros), cy: yBolardo, r: 2.2, fill: '#5c6578' }), caja(x(metros) - 3.5, canto + 4, 7, 3.5, '#3c4456'));
     }
-    const yr = yw + 44;
-    svg.append(s('line', { x1: x(0), x2: x(muelle.longitudMuelle), y1: yr, y2: yr, stroke: '#8d93a1' }));
-    for (let metros = 0; metros <= muelle.longitudMuelle; metros += 50) {
+    // Scale in metres
+    svg.append(trazo(`M${x(0)} ${agua}H${x(largo)}`, '#8d93a1', 1));
+    for (let metros = 0; metros <= largo; metros += 50) {
       const cien = metros % 100 === 0;
-      svg.append(s('line', { x1: x(metros), x2: x(metros), y1: yr, y2: yr + (cien ? 7 : 4), stroke: '#8d93a1' }));
-      if (cien) svg.append(s('text', { class: 'metros', x: x(metros), y: yr + 21, 'text-anchor': 'middle' }, metros === muelle.longitudMuelle ? `${metros} m` : metros));
+      svg.append(trazo(`M${x(metros)} ${agua}v${cien ? 7 : 4}`, '#8d93a1', 1));
+      if (cien) svg.append(s('text', { class: 'metros', x: x(metros), y: agua + 21, 'text-anchor': 'middle' }, metros === largo ? `${metros} m` : metros));
     }
-    svg.append(s('rect', { x: 0, y: yq - 8, width: ancho, height: 8, fill: '#e3e7ee' }),
-      s('rect', { x: 0, y: yq, width: ancho, height: yw - yq, fill: '#aab2c0' }),
-      s('rect', { x: 0, y: yq, width: ancho, height: 2, fill: '#7d8798' }));
-    for (let metros = 10; metros < muelle.longitudMuelle; metros += 20) {
-      svg.append(s('rect', { x: x(metros) - 1.5, y: yq + 3, width: 3, height: 7, fill: '#5c6578' }));
-    }
-    const escalaDe = id => muelle.escalas.find(e => e.id === id);
-    const anterior = new Map();
-    const gruas = muelle.gruas.slice().sort((a, b) => a.posicionMetro - b.posicionMetro);
-    for (let i = 0; i < gruas.length; i++) {
-      const g = gruas[i];
-      const e = escalaDe(g.escalaId);
-      let xc = x(g.posicionMetro);
-      if (e) {
-        xc = Math.min(Math.max(xc, x(e.desdeMetro) + 170), x(e.hastaMetro) - 75);
-        if (anterior.has(e.id)) xc = Math.max(xc, anterior.get(e.id) + 58);
-        anterior.set(e.id, xc);
-      }
-      dibujarGrua(svg, g, xc, yq, e);
-    }
+    // Ships with their mooring lines, tied to the closest bollards
+    const cubiertas = new Map();
+    const xBolardo = metros => x(Math.max(0, Math.min(largo, Math.round(metros / 25) * 25)));
     for (let i = 0; i < atracados.length; i++) {
       const e = atracados[i];
-      dibujarBuque(svg, e, planos.get(e.id), x(e.desdeMetro), x(e.hastaMetro), yw);
+      const c = cubiertaDe(e, planos.get(e.id), x);
+      cubiertas.set(e.id, c);
+      svg.append(trazo(`M${c.x0 + 7} ${buque + 5}L${xBolardo(e.desdeMetro - 22)} ${yBolardo}M${c.x0 + 24} ${buque + 1}L${xBolardo(e.desdeMetro + 45)} ${yBolardo}`
+        + `M${c.x1 - c.proa * 0.28} ${buque + manga * 0.24}L${xBolardo(e.hastaMetro + 16)} ${yBolardo}M${c.x1 - c.proa * 0.6} ${buque + manga * 0.07}L${xBolardo(e.hastaMetro - 58)} ${yBolardo}`, '#5c6578', 0.9));
+      dibujarBuque(svg, e, planos.get(e.id), c);
+    }
+    // Each crane goes to the closest bay of its ship, without touching the previous crane
+    const gruas = muelle.gruas.slice().sort((a, b) => a.posicionMetro - b.posicionMetro);
+    let anterior = -Infinity;
+    for (let i = 0; i < gruas.length; i++) {
+      const g = gruas[i];
+      const e = atracados.find(a => a.id === g.escalaId);
+      const c = e && cubiertas.get(e.id);
+      const real = x(g.posicionMetro);
+      let xc = Math.max(real, anterior + 56);
+      for (let n = 1, cerca = Infinity; c && n <= c.bahias; n++) {
+        const centro = c.xBahia(n) + c.largo / 2;
+        if (centro >= anterior + 56 && Math.abs(centro - real) < cerca) {
+          cerca = Math.abs(centro - real);
+          xc = centro;
+        }
+      }
+      anterior = xc;
+      dibujarGrua(svg, g, xc, e, c);
     }
     if (!atracados.length) {
-      svg.append(s('text', { class: 'sin-buques', x: ancho / 2, y: yw + 26, 'text-anchor': 'middle' }, 'No hay buques atracados.'));
+      svg.append(s('text', { class: 'sin-buques', x: ancho / 2, y: buque + manga / 2, 'text-anchor': 'middle' }, 'No hay buques atracados.'));
     }
     cont.replaceChildren(svg);
   }
 
+  const ocupacionDe = b => b.contenedores / (b.bahias * b.filas * b.alturaMaxima);
+
+  // Block seen from above, with the rails of its crane on both sides and the lane below
   function dibujarBloque(figura, b) {
     const hueco = figura.querySelector('div');
     const ancho = Math.max(240, Math.floor(hueco.clientWidth));
-    const w = Math.max(9, Math.min(34, Math.floor((ancho - 6) / (b.bahias + b.filas * 0.22))));
-    const m = { w, h: Math.max(4, Math.round(w * 0.42)), dx: w * 0.22, dy: w * 0.17, hueco: 1, chapa: w >= 20 };
-    const fondoX = b.filas * m.dx, fondoY = b.filas * m.dy;
-    const alto = Math.ceil(b.alturaMaxima * m.h + fondoY + 24);
-    const x0 = 2, yBase = alto - 18;
+    const paso = (ancho - 8) / b.bahias;
+    const fondo = Math.round(Math.max(10, Math.min(16, paso * 0.48)));
+    const arriba = 23, abajo = arriba + b.filas * fondo, alto = abajo + 27;
+    const xBahia = n => 5 + (n - 1) * paso;
+    const yFila = n => arriba + (n - 1) * fondo;
     const svg = s('svg', {
       width: ancho, height: alto, viewBox: `0 0 ${ancho} ${alto}`, role: 'img',
-      'aria-label': `Bloque ${b.bloque}, con ${num(b.contenedores)} contenedores apilados en ${b.bahias} bahías y ${b.filas} filas.`,
+      'aria-label': `Bloque ${b.bloque} visto desde arriba, con ${num(b.contenedores)} contenedores en ${b.bahias} bahías y ${b.filas} filas, el ${Math.round(100 * ocupacionDe(b))}${ESPACIO}% de su capacidad.`,
     });
-    svg.append(s('path', { d: `M${x0} ${yBase}h${b.bahias * m.w}l${fondoX} ${-fondoY}h${-b.bahias * m.w}z`, fill: '#f1f3f6', stroke: '#cfd5df' }));
-    const marcas = [1, 5, 10, 15, 20];
-    for (let i = 0; i < marcas.length; i++) {
-      const n = marcas[i];
-      if (n <= b.bahias) svg.append(s('text', { x: x0 + (n - 0.5) * m.w, y: yBase + 13, 'text-anchor': 'middle' }, n));
+    svg.append(caja(0, 0, ancho, 4, '#cbd2de'), caja(0, 0, ancho * ocupacionDe(b), 4, AZUL),
+      trazo(`M0 ${arriba - 7.5}h${ancho}m0 3h${-ancho}M0 ${abajo + 3.5}h${ancho}m0 3h${-ancho}`, '#b4bcc9', 1),
+      trazo(`M-24 ${alto + 14}H${ancho + 24}`, '#ffffff', 1.6, { 'stroke-dasharray': '14 10' }));
+    for (let n = 1; n <= b.bahias; n++) {
+      for (let fila = 1; fila <= b.filas; fila++) svg.append(caja(xBahia(n), yFila(fila), paso - 2, fondo - 1.2, '#dadfe8'));
+      if (n === 1 || n % 5 === 0) svg.append(s('text', { x: xBahia(n) + paso / 2 - 1, y: abajo + 21, 'text-anchor': 'middle' }, n));
     }
-    apilar(svg, b.pilas, x0, yBase, m, (bahia, fila, altura, propietario) =>
-      `Bloque ${b.bloque}, bahía ${bahia}, fila ${fila}, altura ${altura}\nContenedor de ${propietario}`);
+    dibujarPilas(svg, b.pilas, xBahia, yFila, paso - 2, fondo - 1.2, (bahia, fila, altura, propietario) =>
+      `Bloque ${b.bloque}, bahía ${bahia}, fila ${fila}\n${altura} de ${b.alturaMaxima} alturas ocupadas\nArriba, contenedor de ${propietario}`);
     hueco.replaceChildren(svg);
   }
 
@@ -522,12 +553,13 @@
       for (let i = 0; i < patio.bloques.length; i++) {
         const b = patio.bloques[i];
         if (!figuras.has(b.bloque)) {
-          const figura = h('figure', { class: 'bloque' }, h('figcaption', null, h('b', null, 'Bloque ' + b.bloque), h('span')), h('div'));
+          const figura = h('figure', { class: 'bloque' }, h('figcaption', null, h('b', null, 'Bloque ' + b.bloque), h('span'), h('b', { class: 'ocupacion' })), h('div'));
           figuras.set(b.bloque, figura);
           bloques.append(figura);
         }
         const figura = figuras.get(b.bloque);
         figura.querySelector('span').textContent = `${num(b.contenedores)} contenedores`;
+        figura.querySelector('.ocupacion').textContent = `${Math.round(100 * ocupacionDe(b))}${ESPACIO}%`;
         dibujarBloque(figura, b);
       }
       anchoPatio = bloques.clientWidth;
